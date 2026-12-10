@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191045-684F-CamargoNishidaGaussianMultiEntropyLargeSqueezing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,B,C$ contain $N_A,N_B,N_C$ bosonic modes of a fully symmetric pure Gaussian state, with $N=N_A+N_B+N_C$. For $a\\ge 1$, its real precision matrix $W$ has diagonal $a$ and constant off-diagonal entry\n\n$$\ne^-(a,N)=\n\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)} .\n$$\n\nFor $x,y\\in\\mathbb R^N$, its density kernel is\n\n$$\n\\rho_W(x,y)=\\sqrt{\\det(W/\\pi)}\n\\exp\\!\\left(-\\frac{x^{\\mathsf T}Wx+y^{\\mathsf T}Wy}{2}\\right).\n$$\n\nFor an ordered grouping of the modes into $q=2$ or $q=3$ parties $P_1,\\ldots,P_q$, use the replica set $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$. For $1\\le j<q$ let $g_j$ add $1$ in coordinate $j$ of $R$, and let $g_q$ be the identity. For each replica $r$, write $x_r=(x_{r,P_1},\\ldots,x_{r,P_q})$ and set $(y_r)_{P_j}=x_{g_j(r),P_j}$. Define the replica contraction using product Lebesgue measure.\n\n$$\n Z_n^{(q)}(P_1:\\cdots:P_q)=\n \\int_{(\\mathbb R^N)^R}\\prod_{r\\in R}\\rho_W(x_r,y_r)\n \\prod_{r\\in R}dx_r .\n$$\n\nUse the same definition at $n=1$ for the normalization $Z_1^{(q)}$. For $n\\ge2$ define\n\n$$\nS_n^{(q)}=\\frac{1}{(1-n)n^{q-2}}\n\\log\\!\\left(\\frac{Z_n^{(q)}}{(Z_1^{(q)})^{n^{q-1}}}\\right)\n\\qquad (q=2,3).\n$$\n\nHere $AB$, $BC$ and $CA$ denote the parties obtained by merging the indicated pairs. The genuine tripartite Rényi multi-entropy is\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)=S_n^{(3)}(A:B:C)\n-\\frac12\\bigl(S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\bigr).\n$$\n\nProve that for every integer $n\\ge2$ and every fixed positive integer tripartition $(N_A,N_B,N_C)$,\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)\\sim \\frac{2-n}{2n}\\log a\n\\qquad (a\\to+\\infty).\n$$\n\nFor $n>2$ the ratio of the two sides tends to $1$. For $n=2$ the comparison function is zero, so asymptotic equivalence means that $\\mathrm{GM}_2^{(3)}$ vanishes for all sufficiently large $a$.",
+          "title": "The Camargo–Nishida large-squeezing conjecture for genuine Gaussian multi-entropy",
+          "value": "The conjecture extends the leading logarithmic law observed at small replica orders and mode counts to every integer replica order and every fixed positive tripartition."
+        },
+        "zh": {
+          "statement": "设全对称纯玻色高斯态的三个子系统 $A,B,C$ 分别含有 $N_A,N_B,N_C$ 个模，总模数为 $N=N_A+N_B+N_C$。给定 $a\\ge1$，其精度矩阵 $W$ 为实矩阵，对角元均为 $a$，非对角元均为\n\n$$\ne^-(a,N)=\n\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)} .\n$$\n\n对 $x,y\\in\\mathbb R^N$，该态的密度核为\n\n$$\n\\rho_W(x,y)=\\sqrt{\\det(W/\\pi)}\n\\exp\\!\\left(-\\frac{x^{\\mathsf T}Wx+y^{\\mathsf T}Wy}{2}\\right).\n$$\n\n将所有模有序分成 $q=2$ 或 $q=3$ 方 $P_1,\\ldots,P_q$，取副本指标集 $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$。当 $1\\le j<q$ 时，$g_j$ 将 $R$ 的第 $j$ 个坐标加 $1$，而 $g_q$ 为恒等置换。对每个副本 $r$，写 $x_r=(x_{r,P_1},\\ldots,x_{r,P_q})$，并令 $(y_r)_{P_j}=x_{g_j(r),P_j}$。用乘积勒贝格测度定义副本收缩积分。\n\n$$\n Z_n^{(q)}(P_1:\\cdots:P_q)=\n \\int_{(\\mathbb R^N)^R}\\prod_{r\\in R}\\rho_W(x_r,y_r)\n \\prod_{r\\in R}dx_r .\n$$\n\n归一化项 $Z_1^{(q)}$ 由同一定义取 $n=1$ 得到。对 $n\\ge2$，定义\n\n$$\nS_n^{(q)}=\\frac{1}{(1-n)n^{q-2}}\n\\log\\!\\left(\\frac{Z_n^{(q)}}{(Z_1^{(q)})^{n^{q-1}}}\\right)\n\\qquad (q=2,3).\n$$\n\n这里 $AB$、$BC$ 和 $CA$ 分别表示合并相应两方所得的子系统。三方真正 Rényi 多熵为\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)=S_n^{(3)}(A:B:C)\n-\\frac12\\bigl(S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\bigr).\n$$\n\n证明对任意整数 $n\\ge2$ 及每个固定的正整数三分区 $(N_A,N_B,N_C)$，都有\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)\\sim \\frac{2-n}{2n}\\log a\n\\qquad (a\\to+\\infty).\n$$\n\n当 $n>2$ 时，式中两侧之比趋于 $1$。当 $n=2$ 时，比较函数为零，此时渐近等价指 $\\mathrm{GM}_2^{(3)}$ 在所有充分大的 $a$ 上恒为零。",
+          "title": "Camargo–Nishida 关于全对称高斯态真正多熵的大压缩猜想",
+          "value": "猜想把论文在低副本阶数和少量模下观察到的对数主项推广到每个整数副本阶数和每个固定的正整数三分区。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hugo A. Camargo",
+          "Mitsuhiro Nishida"
+        ],
+        "locator": "§3.2, printed p. 10 (PDF p. 11), Eq. (3.8) and the paragraph immediately following it. The conjecture is restated for every tripartition in §6, printed p. 17.",
+        "path": "README.md",
+        "prior_credit": "Camargo and Nishida proposed Eq. (3.8) for arbitrary replica order and tripartition and proved the exact n=2 vanishing in §4. TrureTuring contributors formalized the full conjecture at the cited revision.",
+        "revision": "db336dca9e35702da2f09e0de4debf1a39c9c264",
+        "sha256": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a"
+      },
+      "state": "preparing",
+      "target_digest": "be0e42ebef761c1add2f4859f63a65240e57c1ed4716fc5fe31fd0277e750229"
+    }
+  }
 }
