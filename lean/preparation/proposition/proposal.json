@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The replica order $n\\ge 2$ and party sizes $N_A,N_B,N_C\\ge 1$ are integers and are fixed when the real parameter $a\\ge 1$ tends to infinity. All logarithms are natural.",
+      "id": "fixed-replica-order-and-tripartition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n NA NB NC : ℕ), 2 ≤ n → 0 < NA → 0 < NB → 0 < NC →\n    Asymptotics.IsEquivalent Filter.atTop (CamargoNishidaLargeSqueezing.GM3 n NA NB NC)\n      (fun a : ℝ => ((2 - (n : ℝ)) / (2 * (n : ℝ))) * Real.log a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A,B,C$ contain $N_A,N_B,N_C$ bosonic modes of a fully symmetric pure Gaussian state, with $N=N_A+N_B+N_C$. For $a\\ge 1$, its real precision matrix $W$ has diagonal $a$ and constant off-diagonal entry\n\n$$\ne^-(a,N)=\n\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)} .\n$$",
+      "id": "fully-symmetric-precision-matrix",
+      "lean_fragment": "noncomputable def CamargoNishidaLargeSqueezing.eMinus (a : ℝ) (N : ℕ) : ℝ :=\n  ((a ^ 2 - 1) * ((N : ℝ) - 2) -\n      Real.sqrt (a ^ 2 - 1) *\n        Real.sqrt ((a ^ 2 - 1) * (N : ℝ) ^ 2 + 4 * ((N : ℝ) - 1))) /\n    (2 * a * ((N : ℝ) - 1))\n\n/-- The fully symmetric matrix on a finite coordinate index. The physical\nmode count is N; in applications it is the cardinality of the index. -/\nnoncomputable def CamargoNishidaLargeSqueezing.symmetricMatrix {ι : Type*} [DecidableEq ι] (a : ℝ) (N : ℕ) :\n    Matrix ι ι ℝ :=\n  fun i j => if i = j then a else CamargoNishidaLargeSqueezing.eMinus a N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in\\mathbb R^N$, its density kernel is\n\n$$\n\\rho_W(x,y)=\\sqrt{\\det(W/\\pi)}\n\\exp\\!\\left(-\\frac{x^{\\mathsf T}Wx+y^{\\mathsf T}Wy}{2}\\right).\n$$",
+      "id": "real-gaussian-density-kernel",
+      "lean_fragment": "noncomputable def CamargoNishidaLargeSqueezing.gaussianKernel {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (M : Matrix ι ι ℝ) (q q' : ι → ℝ) : ℝ :=\n  Real.sqrt (Matrix.det (Real.pi⁻¹ • M)) *\n    Real.exp (-(q ⬝ᵥ (M *ᵥ q) + q' ⬝ᵥ (M *ᵥ q')) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordered grouping of the modes into $q=2$ or $q=3$ parties $P_1,\\ldots,P_q$, use the replica set $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$. For $1\\le j<q$ let $g_j$ add $1$ in coordinate $j$ of $R$, and let $g_q$ be the identity. For each replica $r$, write $x_r=(x_{r,P_1},\\ldots,x_{r,P_q})$ and set $(y_r)_{P_j}=x_{g_j(r),P_j}$. Define the replica contraction using product Lebesgue measure.\n\n$$\n Z_n^{(q)}(P_1:\\cdots:P_q)=\n \\int_{(\\mathbb R^N)^R}\\prod_{r\\in R}\\rho_W(x_r,y_r)\n \\prod_{r\\in R}dx_r .\n$$",
+      "id": "twisted-replica-contraction",
+      "lean_fragment": "noncomputable def CamargoNishidaLargeSqueezing.primed {R : Type*} (parties : List ℕ)\n    (g : Fin parties.length → Equiv.Perm R)\n    (x : R → CamargoNishidaLargeSqueezing.Mode parties → ℝ) (i : R) : CamargoNishidaLargeSqueezing.Mode parties → ℝ :=\n  fun p => x (g p.1 i) p\n\n/-- The twisted replica contraction as a real Lebesgue integral. -/\nnoncomputable def CamargoNishidaLargeSqueezing.Z {R : Type*} [Fintype R] (parties : List ℕ)\n    (M : Matrix (CamargoNishidaLargeSqueezing.Mode parties) (CamargoNishidaLargeSqueezing.Mode parties) ℝ)\n    (g : Fin parties.length → Equiv.Perm R) : ℝ :=\n  ∫ x : R → CamargoNishidaLargeSqueezing.Mode parties → ℝ,\n    ∏ i : R, CamargoNishidaLargeSqueezing.gaussianKernel M (x i) (CamargoNishidaLargeSqueezing.primed parties g x i)\n\n/-- The replica torus for three parties. -/\nabbrev CamargoNishidaLargeSqueezing.Replica3 (n : ℕ) := Fin n × Fin n\n\n/-- Increment the first coordinate: consecutive cycles in the source. -/\nnoncomputable def CamargoNishidaLargeSqueezing.g_A (n : ℕ) : Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) :=\n  Equiv.prodCongr (finRotate n) (Equiv.refl (Fin n))\n\n/-- Increment the second coordinate: cycles with source stride n. -/\nnoncomputable def CamargoNishidaLargeSqueezing.g_B (n : ℕ) : Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) :=\n  Equiv.prodCongr (Equiv.refl (Fin n)) (finRotate n)\n\n/-- The third party has no twist. -/\nnoncomputable def CamargoNishidaLargeSqueezing.g_C (n : ℕ) : Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) := Equiv.refl _\n\nnoncomputable def CamargoNishidaLargeSqueezing.twists3 (n : ℕ) : Fin 3 → Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) :=\n  fun k => if k = 0 then CamargoNishidaLargeSqueezing.g_A n else if k = 1 then CamargoNishidaLargeSqueezing.g_B n else CamargoNishidaLargeSqueezing.g_C n\n\n/-- The tripartite replica integral has n² copies. -/\nnoncomputable def CamargoNishidaLargeSqueezing.Z3 (n NA NB NC : ℕ) (a : ℝ) : ℝ :=\n  CamargoNishidaLargeSqueezing.Z [NA, NB, NC] (CamargoNishidaLargeSqueezing.partyMatrix a [NA, NB, NC]) (CamargoNishidaLargeSqueezing.twists3 n)\n\n/-- For two parties the first is cycled and the second is untwisted. -/\nnoncomputable def CamargoNishidaLargeSqueezing.twists2 (n : ℕ) : Fin 2 → Equiv.Perm (Fin n) :=\n  fun k => if k = 0 then finRotate n else Equiv.refl _\n\nnoncomputable def CamargoNishidaLargeSqueezing.Z2 (n NL NR : ℕ) (a : ℝ) : ℝ :=\n  CamargoNishidaLargeSqueezing.Z [NL, NR] (CamargoNishidaLargeSqueezing.partyMatrix a [NL, NR]) (CamargoNishidaLargeSqueezing.twists2 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the same definition at $n=1$ for the normalization $Z_1^{(q)}$. For $n\\ge2$ define\n\n$$\nS_n^{(q)}=\\frac{1}{(1-n)n^{q-2}}\n\\log\\!\\left(\\frac{Z_n^{(q)}}{(Z_1^{(q)})^{n^{q-1}}}\\right)\n\\qquad (q=2,3).\n$$",
+      "id": "renyi-normalization",
+      "lean_fragment": "noncomputable def CamargoNishidaLargeSqueezing.S3 (n NA NB NC : ℕ) (a : ℝ) : ℝ :=\n  (1 / (1 - (n : ℝ))) * (1 / (n : ℝ)) *\n    Real.log (CamargoNishidaLargeSqueezing.Z3 n NA NB NC a / (CamargoNishidaLargeSqueezing.Z3 1 NA NB NC a) ^ (n ^ 2))\n\n/-- Sₙ⁽²⁾ includes the n-th power of Z₁. -/\nnoncomputable def CamargoNishidaLargeSqueezing.S2 (n NL NR : ℕ) (a : ℝ) : ℝ :=\n  (1 / (1 - (n : ℝ))) * Real.log (CamargoNishidaLargeSqueezing.Z2 n NL NR a / (CamargoNishidaLargeSqueezing.Z2 1 NL NR a) ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $AB$, $BC$ and $CA$ denote the parties obtained by merging the indicated pairs. The genuine tripartite Rényi multi-entropy is\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)=S_n^{(3)}(A:B:C)\n-\\frac12\\bigl(S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\bigr).\n$$",
+      "id": "genuine-tripartite-subtraction",
+      "lean_fragment": "noncomputable def CamargoNishidaLargeSqueezing.GM3 (n NA NB NC : ℕ) (a : ℝ) : ℝ :=\n  CamargoNishidaLargeSqueezing.S3 n NA NB NC a -\n    (1 / 2) * (CamargoNishidaLargeSqueezing.S2 n (NA + NB) NC a + CamargoNishidaLargeSqueezing.S2 n (NB + NC) NA a +\n      CamargoNishidaLargeSqueezing.S2 n (NC + NA) NB a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge2$ and every fixed positive integer tripartition $(N_A,N_B,N_C)$,\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)\\sim \\frac{2-n}{2n}\\log a\n\\qquad (a\\to+\\infty).\n$$",
+      "id": "complete-large-squeezing-law",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n NA NB NC : ℕ), 2 ≤ n → 0 < NA → 0 < NB → 0 < NC →\n    Asymptotics.IsEquivalent Filter.atTop (CamargoNishidaLargeSqueezing.GM3 n NA NB NC)\n      (fun a : ℝ => ((2 - (n : ℝ)) / (2 * (n : ℝ))) * Real.log a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>2$ the ratio of the two sides tends to $1$. For $n=2$ the comparison function is zero, so asymptotic equivalence means that $\\mathrm{GM}_2^{(3)}$ vanishes for all sufficiently large $a$.",
+      "id": "ratio-and-order-two-boundary",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n NA NB NC : ℕ), 2 ≤ n → 0 < NA → 0 < NB → 0 < NC →\n    Asymptotics.IsEquivalent Filter.atTop (CamargoNishidaLargeSqueezing.GM3 n NA NB NC)\n      (fun a : ℝ => ((2 - (n : ℝ)) / (2 * (n : ℝ))) * Real.log a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db336dca9e35702da2f09e0de4debf1a39c9c264",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the large-squeezing law for the entropy defined by the Gaussian replica integrals. The replica order and the three positive mode counts are fixed as squeezing grows without bound. At replica order two, it requires the entropy to vanish for all sufficiently large squeezing parameters.",
+      "credit": "Hugo A. Camargo and Mitsuhiro Nishida posed the conjecture in the first version of their paper and proved exact vanishing at replica order two for pure bosonic Gaussian states. Trureturing contributors formalized the full asymptotic conjecture in the cited declaration.",
+      "motivation": "The approach to a continuous-variable GHZ state suggested a common leading logarithmic law. The paper tested low replica orders and small mode counts and asked whether that law extends to every replica order and tripartition.",
+      "statement": "Let $A,B,C$ contain $N_A,N_B,N_C$ bosonic modes of a fully symmetric pure Gaussian state, with $N=N_A+N_B+N_C$. For $a\\ge 1$, its real precision matrix $W$ has diagonal $a$ and constant off-diagonal entry\n\n$$\ne^-(a,N)=\n\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)} .\n$$\n\nFor $x,y\\in\\mathbb R^N$, its density kernel is\n\n$$\n\\rho_W(x,y)=\\sqrt{\\det(W/\\pi)}\n\\exp\\!\\left(-\\frac{x^{\\mathsf T}Wx+y^{\\mathsf T}Wy}{2}\\right).\n$$\n\nFor an ordered grouping of the modes into $q=2$ or $q=3$ parties $P_1,\\ldots,P_q$, use the replica set $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$. For $1\\le j<q$ let $g_j$ add $1$ in coordinate $j$ of $R$, and let $g_q$ be the identity. For each replica $r$, write $x_r=(x_{r,P_1},\\ldots,x_{r,P_q})$ and set $(y_r)_{P_j}=x_{g_j(r),P_j}$. Define the replica contraction using product Lebesgue measure.\n\n$$\n Z_n^{(q)}(P_1:\\cdots:P_q)=\n \\int_{(\\mathbb R^N)^R}\\prod_{r\\in R}\\rho_W(x_r,y_r)\n \\prod_{r\\in R}dx_r .\n$$\n\nUse the same definition at $n=1$ for the normalization $Z_1^{(q)}$. For $n\\ge2$ define\n\n$$\nS_n^{(q)}=\\frac{1}{(1-n)n^{q-2}}\n\\log\\!\\left(\\frac{Z_n^{(q)}}{(Z_1^{(q)})^{n^{q-1}}}\\right)\n\\qquad (q=2,3).\n$$\n\nHere $AB$, $BC$ and $CA$ denote the parties obtained by merging the indicated pairs. The genuine tripartite Rényi multi-entropy is\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)=S_n^{(3)}(A:B:C)\n-\\frac12\\bigl(S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\bigr).\n$$\n\nProve that for every integer $n\\ge2$ and every fixed positive integer tripartition $(N_A,N_B,N_C)$,\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)\\sim \\frac{2-n}{2n}\\log a\n\\qquad (a\\to+\\infty).\n$$\n\nFor $n>2$ the ratio of the two sides tends to $1$. For $n=2$ the comparison function is zero, so asymptotic equivalence means that $\\mathrm{GM}_2^{(3)}$ vanishes for all sufficiently large $a$.",
+      "title": "The Camargo–Nishida large-squeezing conjecture for genuine Gaussian multi-entropy"
+    },
+    "zh": {
+      "contribution": "Lean 命题以高斯副本积分定义真正三方多熵。固定副本阶数和三个正整数模数，让压缩参数趋于正无穷。在副本阶数为二时，命题要求该多熵对所有充分大的压缩参数恒为零。",
+      "credit": "Hugo A. Camargo 与 Mitsuhiro Nishida 在论文第一版提出这一猜想，并证明纯玻色高斯态的二阶真正三方多熵恒为零。Trureturing 贡献者在所引固定声明中形式化了完整的渐近猜想。",
+      "motivation": "全对称高斯态在无限压缩时趋向连续变量 GHZ 态，由此得到统一的对数主项。论文计算了低副本阶数和少量模的情形，并猜想这一规律适用于任意副本阶数和三分区。",
+      "statement": "设全对称纯玻色高斯态的三个子系统 $A,B,C$ 分别含有 $N_A,N_B,N_C$ 个模，总模数为 $N=N_A+N_B+N_C$。给定 $a\\ge1$，其精度矩阵 $W$ 为实矩阵，对角元均为 $a$，非对角元均为\n\n$$\ne^-(a,N)=\n\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)} .\n$$\n\n对 $x,y\\in\\mathbb R^N$，该态的密度核为\n\n$$\n\\rho_W(x,y)=\\sqrt{\\det(W/\\pi)}\n\\exp\\!\\left(-\\frac{x^{\\mathsf T}Wx+y^{\\mathsf T}Wy}{2}\\right).\n$$\n\n将所有模有序分成 $q=2$ 或 $q=3$ 方 $P_1,\\ldots,P_q$，取副本指标集 $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$。当 $1\\le j<q$ 时，$g_j$ 将 $R$ 的第 $j$ 个坐标加 $1$，而 $g_q$ 为恒等置换。对每个副本 $r$，写 $x_r=(x_{r,P_1},\\ldots,x_{r,P_q})$，并令 $(y_r)_{P_j}=x_{g_j(r),P_j}$。用乘积勒贝格测度定义副本收缩积分。\n\n$$\n Z_n^{(q)}(P_1:\\cdots:P_q)=\n \\int_{(\\mathbb R^N)^R}\\prod_{r\\in R}\\rho_W(x_r,y_r)\n \\prod_{r\\in R}dx_r .\n$$\n\n归一化项 $Z_1^{(q)}$ 由同一定义取 $n=1$ 得到。对 $n\\ge2$，定义\n\n$$\nS_n^{(q)}=\\frac{1}{(1-n)n^{q-2}}\n\\log\\!\\left(\\frac{Z_n^{(q)}}{(Z_1^{(q)})^{n^{q-1}}}\\right)\n\\qquad (q=2,3).\n$$\n\n这里 $AB$、$BC$ 和 $CA$ 分别表示合并相应两方所得的子系统。三方真正 Rényi 多熵为\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)=S_n^{(3)}(A:B:C)\n-\\frac12\\bigl(S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\bigr).\n$$\n\n证明对任意整数 $n\\ge2$ 及每个固定的正整数三分区 $(N_A,N_B,N_C)$，都有\n\n$$\n\\mathrm{GM}^{(3)}_n(A:B:C)\\sim \\frac{2-n}{2n}\\log a\n\\qquad (a\\to+\\infty).\n$$\n\n当 $n>2$ 时，式中两侧之比趋于 $1$。当 $n=2$ 时，比较函数为零，此时渐近等价指 $\\mathrm{GM}_2^{(3)}$ 在所有充分大的 $a$ 上恒为零。",
+      "title": "Camargo–Nishida 关于全对称高斯态真正多熵的大压缩猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191045-684F-CamargoNishidaGaussianMultiEntropyLargeSqueezing",
+  "review_scope": {
+    "boundary_cases": "A single replica defines the normalization, and the order-two entropy is exactly zero on the physical range by Section Four. The real filter is eventually inside the physical range.",
+    "correspondence": {
+      "conclusion": "The genuine tripartite entropy is asymptotically equivalent to the natural logarithm of the squeezing parameter times the signed coefficient in Equation Three point Eight. Order two requires eventual exact vanishing.",
+      "correspondence": "The frozen definitions use finite party coordinates and the source replica twists in the product Lebesgue integral. The target applies asymptotic equivalence at the upper real filter to this literal integral-defined entropy.",
+      "definitions": "The precision matrix, real Gaussian density kernel, cyclic replica contractions, one-replica normalization and genuine tripartite subtraction follow Sections Two and Three of the paper.",
+      "hypotheses": "Every integer replica order from two onward and every triple of positive integer mode counts is allowed. These integers stay fixed along the real squeezing limit.",
+      "reviewer": "site-review-DAGV09zlWAXLZQVKw9_4t7kyQWnQaOuvCLsuHD8imn4",
+      "scope": "The statement covers the full leading law for the fully symmetric pure bosonic family with three nonempty parties. The two-body cuts are defined as terms of the tripartite observable.",
+      "source_statement": "Camargo and Nishida formulate the large-squeezing conjecture in Section Three point Two, Equation Three point Eight, and explicitly quantify over any tripartition in Section Six."
+    },
+    "dependencies": "The statement uses Mathlib for finite permutations and matrices, real product volumes and asymptotics. The registered Trureturing proof supplies the independent subsequent solution.",
+    "domains": "Replica orders and party sizes are natural numbers subject to their positive lower bounds. Gaussian coordinates, squeezing, integrals and logarithms are real.",
+    "nonvacuity": "Three single-mode parties and replica order two or three satisfy the hypotheses. Every fixed admissible tuple has an unbounded physical squeezing ray.",
+    "preparer": "site-publication-db336dca9e35702da2f09e0de4debf1a39c9c264",
+    "reviewer": "site-review-DAGV09zlWAXLZQVKw9_4t7kyQWnQaOuvCLsuHD8imn4",
+    "source_sha256": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a",
+    "target_digest": "be0e42ebef761c1add2f4859f63a65240e57c1ed4716fc5fe31fd0277e750229"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugo A. Camargo",
+      "Mitsuhiro Nishida"
+    ],
+    "locator": "§3.2, printed p. 10 (PDF p. 11), Eq. (3.8) and the paragraph immediately following it. The conjecture is restated for every tripartition in §6, printed p. 17.",
+    "path": "README.md",
+    "prior_credit": "Camargo and Nishida proposed Eq. (3.8) for arbitrary replica order and tripartition and proved the exact n=2 vanishing in §4. TrureTuring contributors formalized the full conjecture at the cited revision.",
+    "revision": "db336dca9e35702da2f09e0de4debf1a39c9c264",
+    "sha256": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a"
+  },
+  "source_digest": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a",
+  "sources": {
+    "README.md": {
+      "sha256": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Matrix\nopen scoped BigOperators Matrix\n\n/-- The real off-diagonal entry of the fully symmetric state. All subtractions\nin the source formula are in ℝ, including those involving the mode count. -/\nnoncomputable def CamargoNishidaLargeSqueezing.eMinus (a : ℝ) (N : ℕ) : ℝ :=\n  ((a ^ 2 - 1) * ((N : ℝ) - 2) -\n      Real.sqrt (a ^ 2 - 1) *\n        Real.sqrt ((a ^ 2 - 1) * (N : ℝ) ^ 2 + 4 * ((N : ℝ) - 1))) /\n    (2 * a * ((N : ℝ) - 1))\n\n/-- The fully symmetric matrix on a finite coordinate index. The physical\nmode count is N; in applications it is the cardinality of the index. -/\nnoncomputable def CamargoNishidaLargeSqueezing.symmetricMatrix {ι : Type*} [DecidableEq ι] (a : ℝ) (N : ℕ) :\n    Matrix ι ι ℝ :=\n  fun i j => if i = j then a else CamargoNishidaLargeSqueezing.eMinus a N\n\n\n/-- The density kernel of a pure real Gaussian state with precision M. -/\nnoncomputable def CamargoNishidaLargeSqueezing.gaussianKernel {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (M : Matrix ι ι ℝ) (q q' : ι → ℝ) : ℝ :=\n  Real.sqrt (Matrix.det (Real.pi⁻¹ • M)) *\n    Real.exp (-(q ⬝ᵥ (M *ᵥ q) + q' ⬝ᵥ (M *ᵥ q')) / 2)\n\n/-- A coordinate is a party label together with a local mode label. -/\nabbrev CamargoNishidaLargeSqueezing.Mode (parties : List ℕ) :=\n  Σ k : Fin parties.length, Fin (parties.get k)\n\n/-- The fully symmetric state in party coordinates. -/\nnoncomputable def CamargoNishidaLargeSqueezing.partyMatrix (a : ℝ) (parties : List ℕ) :\n    Matrix (CamargoNishidaLargeSqueezing.Mode parties) (CamargoNishidaLargeSqueezing.Mode parties) ℝ :=\n  CamargoNishidaLargeSqueezing.symmetricMatrix a parties.sum\n\n/-- The primed coordinate of party k in replica i is the unprimed\ncoordinate of replica g_k(i), with the same local mode label. -/\nnoncomputable def CamargoNishidaLargeSqueezing.primed {R : Type*} (parties : List ℕ)\n    (g : Fin parties.length → Equiv.Perm R)\n    (x : R → CamargoNishidaLargeSqueezing.Mode parties → ℝ) (i : R) : CamargoNishidaLargeSqueezing.Mode parties → ℝ :=\n  fun p => x (g p.1 i) p\n\n/-- The twisted replica contraction as a real Lebesgue integral. -/\nnoncomputable def CamargoNishidaLargeSqueezing.Z {R : Type*} [Fintype R] (parties : List ℕ)\n    (M : Matrix (CamargoNishidaLargeSqueezing.Mode parties) (CamargoNishidaLargeSqueezing.Mode parties) ℝ)\n    (g : Fin parties.length → Equiv.Perm R) : ℝ :=\n  ∫ x : R → CamargoNishidaLargeSqueezing.Mode parties → ℝ,\n    ∏ i : R, CamargoNishidaLargeSqueezing.gaussianKernel M (x i) (CamargoNishidaLargeSqueezing.primed parties g x i)\n\n/-- The replica torus for three parties. -/\nabbrev CamargoNishidaLargeSqueezing.Replica3 (n : ℕ) := Fin n × Fin n\n\n/-- Increment the first coordinate: consecutive cycles in the source. -/\nnoncomputable def CamargoNishidaLargeSqueezing.g_A (n : ℕ) : Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) :=\n  Equiv.prodCongr (finRotate n) (Equiv.refl (Fin n))\n\n/-- Increment the second coordinate: cycles with source stride n. -/\nnoncomputable def CamargoNishidaLargeSqueezing.g_B (n : ℕ) : Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) :=\n  Equiv.prodCongr (Equiv.refl (Fin n)) (finRotate n)\n\n/-- The third party has no twist. -/\nnoncomputable def CamargoNishidaLargeSqueezing.g_C (n : ℕ) : Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) := Equiv.refl _\n\nnoncomputable def CamargoNishidaLargeSqueezing.twists3 (n : ℕ) : Fin 3 → Equiv.Perm (CamargoNishidaLargeSqueezing.Replica3 n) :=\n  fun k => if k = 0 then CamargoNishidaLargeSqueezing.g_A n else if k = 1 then CamargoNishidaLargeSqueezing.g_B n else CamargoNishidaLargeSqueezing.g_C n\n\n/-- The tripartite replica integral has n² copies. -/\nnoncomputable def CamargoNishidaLargeSqueezing.Z3 (n NA NB NC : ℕ) (a : ℝ) : ℝ :=\n  CamargoNishidaLargeSqueezing.Z [NA, NB, NC] (CamargoNishidaLargeSqueezing.partyMatrix a [NA, NB, NC]) (CamargoNishidaLargeSqueezing.twists3 n)\n\n/-- For two parties the first is cycled and the second is untwisted. -/\nnoncomputable def CamargoNishidaLargeSqueezing.twists2 (n : ℕ) : Fin 2 → Equiv.Perm (Fin n) :=\n  fun k => if k = 0 then finRotate n else Equiv.refl _\n\nnoncomputable def CamargoNishidaLargeSqueezing.Z2 (n NL NR : ℕ) (a : ℝ) : ℝ :=\n  CamargoNishidaLargeSqueezing.Z [NL, NR] (CamargoNishidaLargeSqueezing.partyMatrix a [NL, NR]) (CamargoNishidaLargeSqueezing.twists2 n)\n\n/-- Sₙ⁽³⁾ includes the factor 1/n and the n²-th power of Z₁. -/\nnoncomputable def CamargoNishidaLargeSqueezing.S3 (n NA NB NC : ℕ) (a : ℝ) : ℝ :=\n  (1 / (1 - (n : ℝ))) * (1 / (n : ℝ)) *\n    Real.log (CamargoNishidaLargeSqueezing.Z3 n NA NB NC a / (CamargoNishidaLargeSqueezing.Z3 1 NA NB NC a) ^ (n ^ 2))\n\n/-- Sₙ⁽²⁾ includes the n-th power of Z₁. -/\nnoncomputable def CamargoNishidaLargeSqueezing.S2 (n NL NR : ℕ) (a : ℝ) : ℝ :=\n  (1 / (1 - (n : ℝ))) * Real.log (CamargoNishidaLargeSqueezing.Z2 n NL NR a / (CamargoNishidaLargeSqueezing.Z2 1 NL NR a) ^ n)\n\n/-- Genuine tripartite multi-entropy subtracts half the three bipartite entropies. -/\nnoncomputable def CamargoNishidaLargeSqueezing.GM3 (n NA NB NC : ℕ) (a : ℝ) : ℝ :=\n  CamargoNishidaLargeSqueezing.S3 n NA NB NC a -\n    (1 / 2) * (CamargoNishidaLargeSqueezing.S2 n (NA + NB) NC a + CamargoNishidaLargeSqueezing.S2 n (NB + NC) NA a +\n      CamargoNishidaLargeSqueezing.S2 n (NC + NA) NB a)\n\n/-- The large-squeezing conjecture for every replica order and positive tripartition. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n NA NB NC : ℕ), 2 ≤ n → 0 < NA → 0 < NB → 0 < NC →\n    Asymptotics.IsEquivalent Filter.atTop (CamargoNishidaLargeSqueezing.GM3 n NA NB NC)\n      (fun a : ℝ => ((2 - (n : ℝ)) / (2 * (n : ℝ))) * Real.log a)\n",
+    "state": "preparing",
+    "target_digest": "be0e42ebef761c1add2f4859f63a65240e57c1ed4716fc5fe31fd0277e750229"
+  },
+  "target_id": "proposition"
+}
