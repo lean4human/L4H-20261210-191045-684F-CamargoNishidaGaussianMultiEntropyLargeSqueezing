@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real filter atTop is eventually above one. The use of total real functions away from that ray is immaterial to the limit.",
+      "clause": "fixed-replica-order-and-tripartition",
+      "conclusion": "The asymptotic equivalence is asserted for each admissible fixed tuple, with natural logarithm implemented by Real.log.",
+      "definitions": "Natural numbers record integer counts, and the total mode count in each term is the sum of the party sizes.",
+      "dependencies": "The target uses the natural-number order and the real upper filter in Mathlib rather than an auxiliary large-mode limit.",
+      "hypotheses": "The lower bound of two on the order and the three strict positivity hypotheses are exactly the stated count conditions.",
+      "nonvacuity": "Three one-mode parties are admissible, with either order two or order three and an unbounded range of physical squeezing.",
+      "quantifiers": "The replica order and each of the three party sizes are universally bound before the real squeezing limit.",
+      "scope_and_credit": "Section Six of the Camargo and Nishida paper explicitly includes any tripartition in the regime posed in Equation Three point Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At squeezing one both numerator terms vanish and the denominator is positive, giving the identity precision matrix.",
+      "clause": "fully-symmetric-precision-matrix",
+      "conclusion": "The same real symmetric precision is used for the three-way contraction and all three merged bipartitions.",
+      "definitions": "The diagonal is the squeezing parameter, and the off-diagonal term uses the minus branch, two square roots, and the denominator twice the squeezing parameter times one less than the total count.",
+      "dependencies": "The target defines the off-diagonal formula with Real.sqrt and uses a diagonal test on finite mode coordinates.",
+      "hypotheses": "Positive counts give a total of at least three and physical squeezing is at least one. Mode-count subtraction in the matrix formula is in the reals.",
+      "nonvacuity": "The minimal allowed total of three modes gives a well-defined precision, and the physical squeezing domain extends to arbitrarily large reals.",
+      "quantifiers": "The matrix is determined for each squeezing parameter and the total number of modes of the fixed tripartition.",
+      "scope_and_credit": "The precision formula comes from Camargo and Nishida, Equation Three point One, with the negative sign and normalization preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real normalization and two quadratic terms also apply at squeezing one, where the physical precision is the identity.",
+      "clause": "real-gaussian-density-kernel",
+      "conclusion": "The Lean kernel is the real form of the paper density matrix and preserves both the determinant prefactor and the exponential sign.",
+      "definitions": "The prefactor is the square root of the determinant of the precision divided entrywise by pi. The exponential contains minus one half of the sum of the two associated quadratic forms.",
+      "dependencies": "Mathlib real determinant, scaling, dot products and exponential implement the prefactor and both forms in the definition.",
+      "hypotheses": "The fully symmetric precision is real and the physical Gaussian has positive definite precision, so the conjugate precision in the general source formula equals the precision itself.",
+      "nonvacuity": "Real vectors indexed by the modes exist for every allowed count and the physical precision gives the usual normalized Gaussian density.",
+      "quantifiers": "The formula applies to any two real mode vectors in each replica, with the same fixed state precision.",
+      "scope_and_credit": "The source is Camargo and Nishida, Equation Two point Twenty-Two, restricted to the real fully symmetric precision of Equation Three point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one replica each permutation fixes the unique element, so the same contraction integrates the diagonal kernel for normalization.",
+      "clause": "twisted-replica-contraction",
+      "conclusion": "The integral uses the product of density kernels over all replicas and product Lebesgue measure over all unprimed coordinates.",
+      "definitions": "For three parties the first two cyclic shifts act on different coordinates of the replica torus and the third is the identity. For two parties the first is cycled and the second is the identity.",
+      "dependencies": "The index bijection from the two cyclic coordinates to the numbered replicas gives the consecutive and stride cycles. The source contraction then selects the same primed coordinates as the Lean permutation.",
+      "hypotheses": "Each replica type is finite for the given integer order and the integration coordinates include exactly the modes of the ordered grouping.",
+      "nonvacuity": "Every order from two onward gives a nonempty finite replica type and every positive party size gives a nonempty local mode type.",
+      "quantifiers": "For each replica and each party index the primed coordinate is taken from the prescribed replica, preserving the local mode label.",
+      "scope_and_credit": "Equations Two point Two through Two point Nine define the twists and contractions, and Equations Two point Twenty-Four through Twenty-Eight give their continuous interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single replica is an input to normalization. The target forms Rényi entropies only at integer orders from two onward.",
+      "clause": "renyi-normalization",
+      "conclusion": "The Lean logarithm takes the ratio of the contracted replica integral to the prescribed power of its one-replica normalization.",
+      "definitions": "The real prefactor is one over one minus the replica order, with an additional inverse-order factor for three parties. The one-replica powers are the order and its square respectively.",
+      "dependencies": "The entropy definitions consume the two contracted Gaussian partition functions and their one-replica values as prescribed by the source.",
+      "hypotheses": "Replica order at least two keeps the entropy prefactors defined. The physical Gaussian gives a positive normalization and a positive replica integral.",
+      "nonvacuity": "The identity precision at squeezing one gives a normalized integral and each admissible order has finite positive replica count.",
+      "quantifiers": "Both the two-party and three-party cases are used at an arbitrary fixed admissible integer replica order.",
+      "scope_and_credit": "This implements Camargo and Nishida Equation Two point One specialized to the two constituent party counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At replica order two this is the same subtraction whose exact cancellation for the physical family is proved in Section Four.",
+      "clause": "genuine-tripartite-subtraction",
+      "conclusion": "The genuine entropy is the tripartite entropy minus one half of the sum of the three bipartite entropies.",
+      "definitions": "The combined mode counts are first with second, second with third, and third with first, with the corresponding remaining party as the other block.",
+      "dependencies": "The definition uses the already normalized three-party and two-party entropies, with the same underlying precision family for every cut.",
+      "hypotheses": "The positivity of the three given party sizes makes each merged block and each remaining block positive.",
+      "nonvacuity": "All three two-block cuts exist even at the smallest tripartition of three single-mode parties and preserve the same total number of modes.",
+      "quantifiers": "At each fixed replica order and positive triple, the tripartite entropy and its three merged bipartite cuts are evaluated at the same squeezing.",
+      "scope_and_credit": "The sign, factor one half and assignment of cuts are those of Camargo and Nishida Equation Two point Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order two has zero comparison function and is interpreted by eventual equality to zero, justified by the exact source theorem.",
+      "clause": "complete-large-squeezing-law",
+      "conclusion": "IsEquivalent compares the entropy to the logarithmic term at positive infinity. At orders greater than two the comparison is eventually nonzero and the quotient tends to one.",
+      "definitions": "The observable is the integral-defined genuine tripartite entropy. The comparison is the natural logarithm multiplied by the signed coefficient with numerator two minus the order and denominator twice the order.",
+      "dependencies": "The Mathlib asymptotic relation is applied directly to the Gaussian-integral entropy and the real logarithm.",
+      "hypotheses": "The order starts at two and each party contains at least one mode. The upper real filter is eventually in the physical domain.",
+      "nonvacuity": "The hypotheses admit order three and three single-mode parties, and the comparison logarithm is unbounded in magnitude at that order.",
+      "quantifiers": "The conjecture quantifies universally over every allowed integer order and every fixed positive integer tripartition before taking the limit in real squeezing.",
+      "scope_and_credit": "Equation Three point Eight and its restatement in Section Six belong to Hugo A. Camargo and Mitsuhiro Nishida. The fixed Trureturing result proves the same universal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exact order-two theorem in Section Four applies throughout the physical range, which entails the stated eventual order-two case.",
+      "clause": "ratio-and-order-two-boundary",
+      "conclusion": "For larger orders equivalence is the ratio limit stated in the text. For order two the Lean equivalence to zero is eventual exact equality to zero.",
+      "definitions": "At order two the real coefficient multiplying the logarithm is zero. At larger orders it is negative and becomes an eventually nonzero comparison as the logarithm grows.",
+      "dependencies": "Mathlib equivalence to the zero function is characterized by eventual equality. The fixed proof explicitly invokes this characterization.",
+      "hypotheses": "The integer order bound makes these two cases exhaustive. The physical parameter is eventually greater than one at the real upper filter.",
+      "nonvacuity": "Both order regimes have admissible positive tripartitions and the binary assertion concerns every point of a sufficiently large squeezing ray.",
+      "quantifiers": "Every positive integer tripartition is included in both the binary case and all integer orders greater than two.",
+      "scope_and_credit": "The exact binary identity belongs to Camargo and Nishida, Equation Four point Nineteen and its consequence. The Trureturing declaration settles the full leading law.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bc3e1aaa91217d82b7b082e3220499efe30d59fbacc0d827c88493cecc0639d",
+  "repository": "lean4human/L4H-20261210-191045-684F-CamargoNishidaGaussianMultiEntropyLargeSqueezing",
+  "reviewer_operation": "site-review-DAGV09zlWAXLZQVKw9_4t7kyQWnQaOuvCLsuHD8imn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target captures the full leading law posed in Equation Three point Eight and explicitly restated for any tripartition in Section Six. The rows cover the fixed integer parameters and physical squeezing ray, the precision and density, all replica twists and the Lebesgue contraction, normalization of the two-party and three-party entropies, and the genuine subtraction with each merged cut. The leading coefficient and positive-infinity direction follow the conjecture. The binary endpoint agrees with the exact source theorem and the higher orders use a ratio with an eventually nonzero comparison. The later fixed Trureturing solution is credited separately from the original conjecture.",
+  "source_digest": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a",
+  "target_id": "proposition"
+}
