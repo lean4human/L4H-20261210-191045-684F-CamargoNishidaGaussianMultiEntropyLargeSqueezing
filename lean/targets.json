@@ -24,6 +24,30 @@
           "value": "猜想把论文在低副本阶数和少量模下观察到的对数主项推广到每个整数副本阶数和每个固定的正整数三分区。"
         }
       },
+      "review": {
+        "boundary_cases": "A single replica defines the normalization, and the order-two entropy is exactly zero on the physical range by Section Four. The real filter is eventually inside the physical range.",
+        "correspondence": {
+          "conclusion": "The genuine tripartite entropy is asymptotically equivalent to the natural logarithm of the squeezing parameter times the signed coefficient in Equation Three point Eight. Order two requires eventual exact vanishing.",
+          "correspondence": "The frozen definitions use finite party coordinates and the source replica twists in the product Lebesgue integral. The target applies asymptotic equivalence at the upper real filter to this literal integral-defined entropy.",
+          "definitions": "The precision matrix, real Gaussian density kernel, cyclic replica contractions, one-replica normalization and genuine tripartite subtraction follow Sections Two and Three of the paper.",
+          "hypotheses": "Every integer replica order from two onward and every triple of positive integer mode counts is allowed. These integers stay fixed along the real squeezing limit.",
+          "reviewer": "site-review-DAGV09zlWAXLZQVKw9_4t7kyQWnQaOuvCLsuHD8imn4",
+          "scope": "The statement covers the full leading law for the fully symmetric pure bosonic family with three nonempty parties. The two-body cuts are defined as terms of the tripartite observable.",
+          "source_statement": "Camargo and Nishida formulate the large-squeezing conjecture in Section Three point Two, Equation Three point Eight, and explicitly quantify over any tripartition in Section Six."
+        },
+        "dependencies": "The statement uses Mathlib for finite permutations and matrices, real product volumes and asymptotics. The registered Trureturing proof supplies the independent subsequent solution.",
+        "domains": "Replica orders and party sizes are natural numbers subject to their positive lower bounds. Gaussian coordinates, squeezing, integrals and logarithms are real.",
+        "evidence": {
+          "audit_sha256": "dd2af77c433798f799046b374696995bd35dfdb2ab665c099589f5b1607822cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bc3e1aaa91217d82b7b082e3220499efe30d59fbacc0d827c88493cecc0639d"
+        },
+        "nonvacuity": "Three single-mode parties and replica order two or three satisfy the hypotheses. Every fixed admissible tuple has an unbounded physical squeezing ray.",
+        "preparer": "site-publication-db336dca9e35702da2f09e0de4debf1a39c9c264",
+        "reviewer": "site-review-DAGV09zlWAXLZQVKw9_4t7kyQWnQaOuvCLsuHD8imn4",
+        "source_sha256": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a",
+        "target_digest": "be0e42ebef761c1add2f4859f63a65240e57c1ed4716fc5fe31fd0277e750229"
+      },
       "source": {
         "authors": [
           "Hugo A. Camargo",
@@ -35,7 +59,7 @@
         "revision": "db336dca9e35702da2f09e0de4debf1a39c9c264",
         "sha256": "c2dc1fa9d5b87480709431912df2a4436db94f4c4ddc116ad1a435d7e408096a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be0e42ebef761c1add2f4859f63a65240e57c1ed4716fc5fe31fd0277e750229"
     }
   }
